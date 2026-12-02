@@ -102,12 +102,18 @@
       { blink: 0.06, outlineHold: 0.2, flip: 0.14, flipStagger: 0.08, hold: 0.7, unflip: 0.15, unflipStagger: 0.015 },
       t
     );
-    return gsap.timeline()
-      .set(letters, { rotationX: 0, transformOrigin: "50% 50%", force3D: true })
-      .to(wrapper, { opacity: 0, duration: o.blink })
-      .to(wrapper, { opacity: 1, duration: o.blink })
-      .to(wrapper, { opacity: 0, duration: o.blink })
-      .to(wrapper, { opacity: 1, duration: o.blink })
+    const tl = gsap.timeline()
+      .set(letters, { rotationX: 0, transformOrigin: "50% 50%", force3D: true });
+    // o pisca-pisca rápido é omitido para quem pediu menos movimento no sistema
+    if (!reduceMotion) {
+      tl.to(wrapper, { opacity: 0, duration: o.blink })
+        .to(wrapper, { opacity: 1, duration: o.blink })
+        .to(wrapper, { opacity: 0, duration: o.blink })
+        .to(wrapper, { opacity: 1, duration: o.blink });
+    } else {
+      tl.to({}, { duration: o.blink * 4 });
+    }
+    return tl
       .add(() => wrapper.classList.add("is-outline"))
       .to({}, { duration: o.outlineHold })
       .to(letters, { rotationX: 180, duration: o.flip, ease: "power2.inOut", stagger: o.flipStagger })
@@ -385,7 +391,8 @@
   });
 
   /* ---------- start ---------- */
-  if (introSeen || reduceMotion) {
+  // a intro roda mesmo com "reduzir movimento" ativo (só sem o pisca-pisca)
+  if (introSeen) {
     endIntro(true);
   } else {
     playIntro();
