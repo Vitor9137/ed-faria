@@ -3,36 +3,43 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Estúdio Vértice</title>
-  <meta name="description" content="Site de exemplo com intro de tipografia cinética (GSAP)." />
+  <title>Kriya Studio — Foto e vídeo para eventos</title>
+  <meta name="description" content="Kriya Studio: produtora audiovisual de Belo Horizonte focada em eventos corporativos, congressos e feiras." />
+  <meta property="og:title" content="Kriya Studio — Foto e vídeo para eventos" />
+  <meta property="og:description" content="A gente registra o que faz o seu evento ser lembrado." />
+  <meta property="og:image" content="assets/img/hero.jpg" />
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700;900&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/style.css" />
 </head>
 <body class="is-intro">
 
   <!-- ═════════ INTRO (tipografia cinética) ═════════ -->
-  <div class="intro" id="intro" aria-hidden="false">
-    <h1 class="intro__text" id="intro-text">
-      <span class="intro__line intro__line--1">CRIAMOS</span>
-      <span class="intro__line intro__line--2">O QUE</span>
-      <span class="intro__line intro__line--3">NINGUÉM</span>
+  <div class="intro" id="intro">
+    <h1 class="intro__text">
+      <span class="intro__line intro__line--1">A GENTE</span>
+      <span class="intro__line intro__line--2">REGISTRA O</span>
+      <span class="intro__line intro__line--3">EVENTO</span>
       <span class="intro__line intro__line--4">
-        <span class="intro__rot">TINHA</span>
-        <span class="intro__flip" id="intro-flip">IMAGINADO</span>
+        <span class="intro__rot">PRA SER</span>
+        <span class="intro__flip" id="intro-flip">LEMBRADO</span>
       </span>
     </h1>
+    <img class="intro__logo" id="intro-logo" src="assets/img/logo-kriya.svg" alt="" />
     <button class="intro__skip" id="intro-skip" type="button">Pular intro</button>
   </div>
 
   <!-- ═════════ NAV ═════════ -->
   <header class="nav" id="nav">
-    <a href="#top" class="nav__logo">VÉRTICE<span>.</span></a>
+    <a href="#top" class="nav__logo" aria-label="Kriya Studio — início">
+      <img src="assets/img/logo-kriya.svg" alt="Kriya Studio" />
+    </a>
     <nav class="nav__links" id="nav-links">
       <a href="#sobre">Sobre</a>
       <a href="#servicos">Serviços</a>
-      <a href="#projetos">Projetos</a>
+      <a href="#portfolio">Portfólio</a>
       <a href="#contato">Contato</a>
     </nav>
     <button class="nav__toggle" id="nav-toggle" type="button" aria-label="Abrir menu" aria-expanded="false">
@@ -43,26 +50,26 @@
   <main id="top">
     <!-- ═════════ HERO ═════════ -->
     <section class="hero" id="hero">
-      <!--
-        Para usar vídeo no fundo (como no site original), descomente:
-        <video class="hero__video" autoplay muted loop playsinline poster="assets/img/poster.jpg">
-          <source src="assets/video/hero.mp4" type="video/mp4" />
-        </video>
-      -->
       <div class="hero__bg" aria-hidden="true">
-        <div class="blob blob--a"></div>
-        <div class="blob blob--b"></div>
-        <div class="blob blob--c"></div>
-        <div class="hero__grain"></div>
+        <img src="assets/img/hero.jpg" alt="" />
+        <!--
+          Para usar vídeo no lugar da foto, troque o <img> acima por:
+          <video autoplay muted loop playsinline poster="assets/img/hero.jpg">
+            <source src="assets/video/hero.mp4" type="video/mp4" />
+          </video>
+        -->
       </div>
 
       <div class="hero__content">
-        <p class="hero__kicker reveal-up">Estúdio criativo · Belo Horizonte</p>
+        <p class="hero__kicker reveal-up"><span class="dot"></span>Produtora audiovisual · Belo Horizonte</p>
         <h2 class="hero__title">
-          <span class="hero__row reveal-up">Ideias que</span>
-          <span class="hero__row reveal-up">viram <em class="flip-word" data-flip>imagem</em></span>
+          <span class="hero__row reveal-up">Seu evento,</span>
+          <span class="hero__row reveal-up">do jeito que foi <em class="flip-word" data-flip>vivido</em></span>
         </h2>
-        <a href="#projetos" class="btn reveal-up">Ver projetos <span aria-hidden="true">→</span></a>
+        <div class="hero__actions reveal-up">
+          <a href="#portfolio" class="btn">Ver portfólio <span aria-hidden="true">→</span></a>
+          <a href="#contato" class="btn btn--ghost">Pedir orçamento</a>
+        </div>
       </div>
 
       <a href="#sobre" class="hero__scroll" id="scroll-hint" aria-label="Rolar para baixo">↓</a>
@@ -71,71 +78,110 @@
     <!-- ═════════ FAIXA (marquee) ═════════ -->
     <div class="band" aria-hidden="true">
       <div class="band__track">
-        <span>MUDAR O OLHAR MUDA O RESULTADO ✦ </span><span>MUDAR O OLHAR MUDA O RESULTADO ✦ </span>
-        <span>MUDAR O OLHAR MUDA O RESULTADO ✦ </span><span>MUDAR O OLHAR MUDA O RESULTADO ✦ </span>
+        <span>FOTO &amp; VÍDEO PARA EVENTOS ✦ CONGRESSOS ✦ FEIRAS ✦ CORPORATIVOS ✦ </span>
+        <span>FOTO &amp; VÍDEO PARA EVENTOS ✦ CONGRESSOS ✦ FEIRAS ✦ CORPORATIVOS ✦ </span>
       </div>
     </div>
 
     <!-- ═════════ SOBRE ═════════ -->
     <section class="section about" id="sobre">
-      <p class="label reveal-up">Sobre</p>
-      <p class="about__lead split-words">
-        Somos um estúdio de vídeo, motion e fotografia. A gente acredita que
-        <strong>o diferente não é um detalhe</strong> — é o ponto de partida de
-        toda história que vale a pena contar.
-      </p>
-      <div class="stats">
-        <div class="stat reveal-up"><span class="stat__num" data-count="120">0</span><span>projetos entregues</span></div>
-        <div class="stat reveal-up"><span class="stat__num" data-count="45">0</span><span>marcas atendidas</span></div>
-        <div class="stat reveal-up"><span class="stat__num" data-count="8">0</span><span>anos de estrada</span></div>
+      <div class="about__text">
+        <p class="label reveal-up">Sobre a Kriya</p>
+        <h2 class="about__title reveal-up">A gente registra o que faz o seu evento ser lembrado.</h2>
+        <p class="about__lead split-words">
+          A Kriya Studio é uma produtora audiovisual de Belo Horizonte focada em
+          <strong>eventos corporativos, congressos e feiras</strong>. Acompanhamos palco,
+          público, estandes e bastidores para entregar material pronto para comunicação,
+          patrocinadores e redes sociais.
+        </p>
       </div>
+      <figure class="about__media reveal-img">
+        <img src="assets/img/sobre.jpg" alt="Câmera registrando palestra em evento" loading="lazy" width="1037" height="1466" />
+      </figure>
     </section>
 
     <!-- ═════════ SERVIÇOS ═════════ -->
     <section class="section services" id="servicos">
-      <p class="label reveal-up">Serviços</p>
+      <p class="label reveal-up">O que entregamos</p>
       <ul class="services__list">
-        <li class="service reveal-up"><span class="service__n">01</span><span class="service__t">Aftermovie &amp; Reels</span><span class="service__a">→</span></li>
-        <li class="service reveal-up"><span class="service__n">02</span><span class="service__t">Institucional</span><span class="service__a">→</span></li>
-        <li class="service reveal-up"><span class="service__n">03</span><span class="service__t">Publicitário</span><span class="service__a">→</span></li>
-        <li class="service reveal-up"><span class="service__n">04</span><span class="service__t">Motion &amp; VFX</span><span class="service__a">→</span></li>
-        <li class="service reveal-up"><span class="service__n">05</span><span class="service__t">Fotografia</span><span class="service__a">→</span></li>
+        <li class="service reveal-up"><span class="service__n">01</span><span class="service__t">Fotografia de eventos<small>palestras, painéis, networking e homenagens</small></span><span class="service__a">→</span></li>
+        <li class="service reveal-up"><span class="service__n">02</span><span class="service__t">Aftermovie &amp; institucional<small>o resumo do evento em poucos minutos</small></span><span class="service__a">→</span></li>
+        <li class="service reveal-up"><span class="service__n">03</span><span class="service__t">Vídeos para patrocinadores<small>presença das marcas e ativações</small></span><span class="service__a">→</span></li>
+        <li class="service reveal-up"><span class="service__n">04</span><span class="service__t">Depoimentos &amp; entrevistas<small>participantes, palestrantes e organização</small></span><span class="service__a">→</span></li>
+        <li class="service reveal-up"><span class="service__n">05</span><span class="service__t">Retratos<small>fotos individuais e de equipe no local</small></span><span class="service__a">→</span></li>
       </ul>
     </section>
 
-    <!-- ═════════ PROJETOS ═════════ -->
-    <section class="section projects" id="projetos">
-      <p class="label reveal-up">Projetos</p>
-      <div class="grid">
-        <article class="card reveal-card" style="--h:14"><div class="card__img"></div><h3>Festival Aurora</h3><p>Aftermovie</p></article>
-        <article class="card reveal-card card--tall" style="--h:200"><div class="card__img"></div><h3>Casa Lumen</h3><p>Institucional</p></article>
-        <article class="card reveal-card" style="--h:280"><div class="card__img"></div><h3>Rota Norte</h3><p>Publicitário</p></article>
-        <article class="card reveal-card card--tall" style="--h:45"><div class="card__img"></div><h3>Mostra Sonora</h3><p>Arte &amp; Cultura</p></article>
-        <article class="card reveal-card" style="--h:330"><div class="card__img"></div><h3>Grupo Atlas</h3><p>Corporativo</p></article>
-        <article class="card reveal-card" style="--h:170"><div class="card__img"></div><h3>Verão 26</h3><p>Reels</p></article>
+    <!-- ═════════ PORTFÓLIO — CASE ENA 2026 ═════════ -->
+    <section class="section portfolio" id="portfolio">
+      <div class="portfolio__head">
+        <p class="label reveal-up">Portfólio</p>
+        <a class="btn btn--ghost btn--sm reveal-up" href="assets/docs/Kriya_Portfolio_2026.pdf" target="_blank" rel="noopener">Baixar portfólio (PDF) <span aria-hidden="true">↓</span></a>
       </div>
+
+      <article class="case">
+        <figure class="case__cover reveal-img">
+          <img src="assets/img/case-ena-capa.jpg" alt="Estande do Espaço Conexão no ENA 2026, Expominas" loading="lazy" width="2400" height="1018" />
+        </figure>
+        <div class="case__info">
+          <div>
+            <p class="case__tag reveal-up">Case</p>
+            <h3 class="case__title reveal-up">ENA 2026</h3>
+            <p class="case__where reveal-up">Expominas, Belo Horizonte · 4 e 5 nov.</p>
+            <p class="case__desc reveal-up">
+              Cobertura completa do Momento ISA e do Espaço Conexão (ISA Minas Gerais) durante os
+              dois dias do evento: palco principal, minipalestras, estande, gravações de podcast e
+              retratos dos participantes.
+            </p>
+          </div>
+          <div class="stats">
+            <div class="stat reveal-up"><span class="stat__num" data-count="2">0</span><span>dias de evento</span></div>
+            <div class="stat reveal-up"><span class="stat__num" data-count="600" data-suffix="+">0</span><span>fotos tratadas</span></div>
+            <div class="stat reveal-up"><span class="stat__num" data-count="5">0</span><span>frentes de cobertura</span></div>
+          </div>
+        </div>
+      </article>
+
+      <div class="filters reveal-up" role="tablist" aria-label="Filtrar fotos">
+        <button class="filter is-active" data-filter="todos" type="button">Todos</button>
+        <button class="filter" data-filter="palco" type="button">Palco principal</button>
+        <button class="filter" data-filter="minipalestras" type="button">Minipalestras</button>
+        <button class="filter" data-filter="estande" type="button">Estande e marcas</button>
+        <button class="filter" data-filter="podcast" type="button">Podcast e retratos</button>
+      </div>
+
+      <div class="gallery" id="gallery"><!-- preenchido pelo main.js --></div>
     </section>
 
     <!-- ═════════ CTA ═════════ -->
     <section class="section cta" id="contato">
-      <h2 class="cta__title split-words">Bora tirar sua ideia do papel?</h2>
-      <a class="btn btn--big reveal-up" href="https://wa.me/5500000000000" target="_blank" rel="noopener">Falar no WhatsApp <span aria-hidden="true">→</span></a>
+      <h2 class="cta__title split-words">Vamos registrar o seu próximo evento?</h2>
+      <p class="cta__sub reveal-up">Orçamento sob medida para congressos, feiras e eventos corporativos.</p>
+      <a class="btn btn--big reveal-up" href="https://wa.me/5531986186650?text=Ol%C3%A1%2C%20Ed!%20Vi%20o%20site%20da%20Kriya%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">Falar com o Ed no WhatsApp <span aria-hidden="true">→</span></a>
+      <p class="cta__contact reveal-up">Ed Faria · <a href="tel:+5531986186650">(31) 98618-6650</a></p>
     </section>
   </main>
 
   <!-- ═════════ FOOTER (marquee com flip) ═════════ -->
   <footer class="footer">
-    <div class="footer__marquee" aria-label="Criamos o que ninguém tinha imaginado">
-      <div class="footer__track" id="footer-track">
-        <!-- preenchido via JS -->
-      </div>
+    <div class="footer__marquee" aria-label="A gente registra o que faz o seu evento ser lembrado">
+      <div class="footer__track" id="footer-track"><!-- preenchido pelo main.js --></div>
     </div>
     <div class="footer__bottom">
-      <span>© 2026 Estúdio Vértice</span>
-      <a href="mailto:contato@exemplo.com">contato@exemplo.com</a>
-      <span>Instagram · YouTube</span>
+      <img class="footer__logo" src="assets/img/logo-kriya.svg" alt="Kriya Studio" />
+      <span>Foto &amp; Vídeo · Belo Horizonte</span>
+      <span>© 2026 Kriya Studio</span>
     </div>
   </footer>
+
+  <!-- ═════════ LIGHTBOX ═════════ -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Foto ampliada" hidden>
+    <button class="lightbox__close" id="lb-close" type="button" aria-label="Fechar">✕</button>
+    <button class="lightbox__nav lightbox__nav--prev" id="lb-prev" type="button" aria-label="Anterior">←</button>
+    <img id="lb-img" alt="" />
+    <button class="lightbox__nav lightbox__nav--next" id="lb-next" type="button" aria-label="Próxima">→</button>
+    <p class="lightbox__cap" id="lb-cap"></p>
+  </div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
