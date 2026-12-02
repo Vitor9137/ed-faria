@@ -12,7 +12,7 @@
 
   /* ---------- CONFIGURAÇÃO (edite aqui) ---------- */
 
-  const INTRO_KEY = "kriya_intro_done";   // a intro roda 1x por sessão
+  const INTRO_KEY = "kriya_intro_done";   // usado só se INTRO_ONCE_PER_SESSION = true
   const FOOTER_PHRASE = ["A GENTE REGISTRA O QUE FAZ O SEU EVENTO SER", "LEMBRADO"];
 
   // Fotos do portfólio: [arquivo, categoria, largura, altura]
@@ -158,8 +158,12 @@
     }, { once: true });
   }
 
+  // A intro roda em toda visita. Para rodar só 1x por sessão, troque para true.
+  const INTRO_ONCE_PER_SESSION = false;
   let introSeen = false;
-  try { introSeen = sessionStorage.getItem(INTRO_KEY) === "1"; } catch (_) {}
+  if (INTRO_ONCE_PER_SESSION) {
+    try { introSeen = sessionStorage.getItem(INTRO_KEY) === "1"; } catch (_) {}
+  }
   if (new URLSearchParams(location.search).has("nointro")) introSeen = true;
 
   /* ---------- 2. HERO ---------- */
