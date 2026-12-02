@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Estúdio Vértice</title>
+  <meta name="description" content="Site de exemplo com intro de tipografia cinética (GSAP)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700;900&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body class="is-intro">
+
+  <!-- ═════════ INTRO (tipografia cinética) ═════════ -->
+  <div class="intro" id="intro" aria-hidden="false">
+    <h1 class="intro__text" id="intro-text">
+      <span class="intro__line intro__line--1">CRIAMOS</span>
+      <span class="intro__line intro__line--2">O QUE</span>
+      <span class="intro__line intro__line--3">NINGUÉM</span>
+      <span class="intro__line intro__line--4">
+        <span class="intro__rot">TINHA</span>
+        <span class="intro__flip" id="intro-flip">IMAGINADO</span>
+      </span>
+    </h1>
+    <button class="intro__skip" id="intro-skip" type="button">Pular intro</button>
+  </div>
+
+  <!-- ═════════ NAV ═════════ -->
+  <header class="nav" id="nav">
+    <a href="#top" class="nav__logo">VÉRTICE<span>.</span></a>
+    <nav class="nav__links" id="nav-links">
+      <a href="#sobre">Sobre</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <button class="nav__toggle" id="nav-toggle" type="button" aria-label="Abrir menu" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <main id="top">
+    <!-- ═════════ HERO ═════════ -->
+    <section class="hero" id="hero">
+      <!--
+        Para usar vídeo no fundo (como no site original), descomente:
+        <video class="hero__video" autoplay muted loop playsinline poster="assets/img/poster.jpg">
+          <source src="assets/video/hero.mp4" type="video/mp4" />
+        </video>
+      -->
+      <div class="hero__bg" aria-hidden="true">
+        <div class="blob blob--a"></div>
+        <div class="blob blob--b"></div>
+        <div class="blob blob--c"></div>
+        <div class="hero__grain"></div>
+      </div>
+
+      <div class="hero__content">
+        <p class="hero__kicker reveal-up">Estúdio criativo · Belo Horizonte</p>
+        <h2 class="hero__title">
+          <span class="hero__row reveal-up">Ideias que</span>
+          <span class="hero__row reveal-up">viram <em class="flip-word" data-flip>imagem</em></span>
+        </h2>
+        <a href="#projetos" class="btn reveal-up">Ver projetos <span aria-hidden="true">→</span></a>
+      </div>
+
+      <a href="#sobre" class="hero__scroll" id="scroll-hint" aria-label="Rolar para baixo">↓</a>
+    </section>
+
+    <!-- ═════════ FAIXA (marquee) ═════════ -->
+    <div class="band" aria-hidden="true">
+      <div class="band__track">
+        <span>MUDAR O OLHAR MUDA O RESULTADO ✦ </span><span>MUDAR O OLHAR MUDA O RESULTADO ✦ </span>
+        <span>MUDAR O OLHAR MUDA O RESULTADO ✦ </span><span>MUDAR O OLHAR MUDA O RESULTADO ✦ </span>
+      </div>
+    </div>
+
+    <!-- ═════════ SOBRE ═════════ -->
+    <section class="section about" id="sobre">
+      <p class="label reveal-up">Sobre</p>
+      <p class="about__lead split-words">
+        Somos um estúdio de vídeo, motion e fotografia. A gente acredita que
+        <strong>o diferente não é um detalhe</strong> — é o ponto de partida de
+        toda história que vale a pena contar.
+      </p>
+      <div class="stats">
+        <div class="stat reveal-up"><span class="stat__num" data-count="120">0</span><span>projetos entregues</span></div>
+        <div class="stat reveal-up"><span class="stat__num" data-count="45">0</span><span>marcas atendidas</span></div>
+        <div class="stat reveal-up"><span class="stat__num" data-count="8">0</span><span>anos de estrada</span></div>
+      </div>
+    </section>
+
+    <!-- ═════════ SERVIÇOS ═════════ -->
+    <section class="section services" id="servicos">
+      <p class="label reveal-up">Serviços</p>
+      <ul class="services__list">
+        <li class="service reveal-up"><span class="service__n">01</span><span class="service__t">Aftermovie &amp; Reels</span><span class="service__a">→</span></li>
+        <li class="service reveal-up"><span class="service__n">02</span><span class="service__t">Institucional</span><span class="service__a">→</span></li>
+        <li class="service reveal-up"><span class="service__n">03</span><span class="service__t">Publicitário</span><span class="service__a">→</span></li>
+        <li class="service reveal-up"><span class="service__n">04</span><span class="service__t">Motion &amp; VFX</span><span class="service__a">→</span></li>
+        <li class="service reveal-up"><span class="service__n">05</span><span class="service__t">Fotografia</span><span class="service__a">→</span></li>
+      </ul>
+    </section>
+
+    <!-- ═════════ PROJETOS ═════════ -->
+    <section class="section projects" id="projetos">
+      <p class="label reveal-up">Projetos</p>
+      <div class="grid">
+        <article class="card reveal-card" style="--h:14"><div class="card__img"></div><h3>Festival Aurora</h3><p>Aftermovie</p></article>
+        <article class="card reveal-card card--tall" style="--h:200"><div class="card__img"></div><h3>Casa Lumen</h3><p>Institucional</p></article>
+        <article class="card reveal-card" style="--h:280"><div class="card__img"></div><h3>Rota Norte</h3><p>Publicitário</p></article>
+        <article class="card reveal-card card--tall" style="--h:45"><div class="card__img"></div><h3>Mostra Sonora</h3><p>Arte &amp; Cultura</p></article>
+        <article class="card reveal-card" style="--h:330"><div class="card__img"></div><h3>Grupo Atlas</h3><p>Corporativo</p></article>
+        <article class="card reveal-card" style="--h:170"><div class="card__img"></div><h3>Verão 26</h3><p>Reels</p></article>
+      </div>
+    </section>
+
+    <!-- ═════════ CTA ═════════ -->
+    <section class="section cta" id="contato">
+      <h2 class="cta__title split-words">Bora tirar sua ideia do papel?</h2>
+      <a class="btn btn--big reveal-up" href="https://wa.me/5500000000000" target="_blank" rel="noopener">Falar no WhatsApp <span aria-hidden="true">→</span></a>
+    </section>
+  </main>
+
+  <!-- ═════════ FOOTER (marquee com flip) ═════════ -->
+  <footer class="footer">
+    <div class="footer__marquee" aria-label="Criamos o que ninguém tinha imaginado">
+      <div class="footer__track" id="footer-track">
+        <!-- preenchido via JS -->
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2026 Estúdio Vértice</span>
+      <a href="mailto:contato@exemplo.com">contato@exemplo.com</a>
+      <span>Instagram · YouTube</span>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
