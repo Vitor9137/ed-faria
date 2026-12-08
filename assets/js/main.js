@@ -1,10 +1,9 @@
 /* ============================================================
    Kriya Studio — animações e interações
-   1. Intro com tipografia cinética (piscar → contorno → flip 3D → logo)
-   2. Revelação do hero
+   1. Intro com a logo da Kriya
+   2. Capa (hero) no estilo original: "vivido" piscando e vazando
    3. Animações no scroll (ScrollTrigger)
    4. Galeria do portfólio (filtros + lightbox)
-   5. Flip periódico das palavras em destaque (hero + rodapé)
    ============================================================ */
 
 (() => {
@@ -13,10 +12,9 @@
   /* ---------- CONFIGURAÇÃO (edite aqui) ---------- */
 
   const INTRO_KEY = "kriya_intro_done";   // usado só se INTRO_ONCE_PER_SESSION = true
-  const FOOTER_PHRASE = ["A GENTE REGISTRA O QUE FAZ O SEU EVENTO SER", "LEMBRADO"];
 
   // Fotos do portfólio: [arquivo, categoria, largura, altura]
-  // Para adicionar uma foto, coloque o arquivo em assets/img/portfolio/ e inclua uma linha aqui.
+  // Para adicionar uma foto, salve em assets/img/portfolio/ em .webp (bem mais leve que .jpg) e inclua uma linha aqui.
   const CATEGORIES = {
     palco: "Palco principal",
     minipalestras: "Minipalestras",
@@ -24,29 +22,29 @@
     podcast: "Podcast e retratos",
   };
   const PHOTOS = [
-    ["palco-1.jpg", "palco", 1209, 699],
-    ["minipalestras-3.jpg", "minipalestras", 1443, 812],
-    ["estande-1.jpg", "estande", 1219, 699],
-    ["podcast-3.jpg", "podcast", 536, 1417],
-    ["palco-2.jpg", "palco", 1209, 699],
-    ["minipalestras-1.jpg", "minipalestras", 975, 699],
-    ["estande-4.jpg", "estande", 590, 699],
-    ["podcast-1.jpg", "podcast", 1072, 699],
-    ["palco-3.jpg", "palco", 1209, 699],
-    ["minipalestras-4.jpg", "minipalestras", 468, 585],
-    ["estande-3.jpg", "estande", 1199, 699],
-    ["podcast-4.jpg", "podcast", 790, 699],
-    ["palco-4.jpg", "palco", 1209, 699],
-    ["minipalestras-2.jpg", "minipalestras", 975, 699],
-    ["estande-2.jpg", "estande", 1219, 699],
-    ["podcast-2.jpg", "podcast", 1072, 699],
-    ["minipalestras-5.jpg", "minipalestras", 468, 585],
-    ["estande-5.jpg", "estande", 590, 699],
-    ["podcast-5.jpg", "podcast", 790, 699],
-    ["minipalestras-6.jpg", "minipalestras", 468, 585],
-    ["retratos-1.jpg", "podcast", 799, 479],
-    ["retratos-2.jpg", "podcast", 799, 479],
-    ["retratos-3.jpg", "podcast", 799, 479],
+    ["palco-1.webp", "palco", 1209, 699],
+    ["minipalestras-3.webp", "minipalestras", 1400, 788],
+    ["estande-1.webp", "estande", 1219, 699],
+    ["podcast-3.webp", "podcast", 536, 1417],
+    ["palco-2.webp", "palco", 1209, 699],
+    ["minipalestras-1.webp", "minipalestras", 975, 699],
+    ["estande-4.webp", "estande", 590, 699],
+    ["podcast-1.webp", "podcast", 1072, 699],
+    ["palco-3.webp", "palco", 1209, 699],
+    ["minipalestras-4.webp", "minipalestras", 468, 585],
+    ["estande-3.webp", "estande", 1199, 699],
+    ["podcast-4.webp", "podcast", 790, 699],
+    ["palco-4.webp", "palco", 1209, 699],
+    ["minipalestras-2.webp", "minipalestras", 975, 699],
+    ["estande-2.webp", "estande", 1219, 699],
+    ["podcast-2.webp", "podcast", 1072, 699],
+    ["minipalestras-5.webp", "minipalestras", 468, 585],
+    ["estande-5.webp", "estande", 590, 699],
+    ["podcast-5.webp", "podcast", 790, 699],
+    ["minipalestras-6.webp", "minipalestras", 468, 585],
+    ["retratos-1.webp", "podcast", 799, 479],
+    ["retratos-2.webp", "podcast", 799, 479],
+    ["retratos-3.webp", "podcast", 799, 479],
   ];
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -54,22 +52,24 @@
 
   /* ---------- utilitários ---------- */
 
-  // Quebra o texto em <span class="letter">
-  function splitLetters(el) {
-    if (el.dataset.split) return [...el.querySelectorAll(".letter")];
-    const text = el.textContent.trim();
-    el.setAttribute("aria-label", text);
-    el.textContent = "";
-    const letters = [...text].map((ch) => {
-      const s = document.createElement("span");
-      s.className = "letter";
-      s.setAttribute("aria-hidden", "true");
-      s.textContent = ch === " " ? " " : ch;
-      el.appendChild(s);
-      return s;
+  /* "vivido" da capa: pisca, fica vazado (só o contorno) e o vermelho volta
+     preenchendo as letras da esquerda para a direita. Sem girar, sem brilho. */
+  function startWordFlips() {
+    if (reduceMotion) return;
+    document.querySelectorAll("[data-flip]").forEach((el) => {
+      gsap.timeline({ repeat: -1, repeatDelay: 4.5, delay: 1.5 })
+        .to(el, { opacity: 0, duration: 0.06 })
+        .to(el, { opacity: 1, duration: 0.06 })
+        .to(el, { opacity: 0, duration: 0.06 })
+        .to(el, { opacity: 1, duration: 0.06 })
+        .add(() => {
+          gsap.set(el, { backgroundSize: "0% 100%" });
+          el.classList.add("is-outline");
+        })
+        .to(el, { backgroundSize: "100% 100%", duration: 1.1, ease: "power2.inOut" }, "+=0.9")
+        .add(() => el.classList.remove("is-outline"))
+        .set(el, { clearProps: "backgroundSize" });
     });
-    el.dataset.split = "1";
-    return letters;
   }
 
   // Quebra em palavras (preserva <strong> etc.)
@@ -96,36 +96,9 @@
     return el.querySelectorAll(".w");
   }
 
-  /* Sequência-assinatura: pisca → contorno → letras giram 180° → voltam */
-  function flipSequence(wrapper, letters, t = {}) {
-    const o = Object.assign(
-      { blink: 0.06, outlineHold: 0.2, flip: 0.14, flipStagger: 0.08, hold: 0.7, unflip: 0.15, unflipStagger: 0.015 },
-      t
-    );
-    const tl = gsap.timeline()
-      .set(letters, { rotationX: 0, transformOrigin: "50% 50%", force3D: true });
-    // o pisca-pisca rápido é omitido para quem pediu menos movimento no sistema
-    if (!reduceMotion) {
-      tl.to(wrapper, { opacity: 0, duration: o.blink })
-        .to(wrapper, { opacity: 1, duration: o.blink })
-        .to(wrapper, { opacity: 0, duration: o.blink })
-        .to(wrapper, { opacity: 1, duration: o.blink });
-    } else {
-      tl.to({}, { duration: o.blink * 4 });
-    }
-    return tl
-      .add(() => wrapper.classList.add("is-outline"))
-      .to({}, { duration: o.outlineHold })
-      .to(letters, { rotationX: 180, duration: o.flip, ease: "power2.inOut", stagger: o.flipStagger })
-      .add(() => wrapper.classList.remove("is-outline"), `+=${o.hold}`)
-      .to(letters, { rotationX: 0, duration: o.unflip, ease: "power2.inOut", stagger: o.unflipStagger }, "<");
-  }
-
   /* ---------- 1. INTRO ---------- */
 
   const intro = document.getElementById("intro");
-  const introLines = intro.querySelectorAll(".intro__line");
-  const introFlip = document.getElementById("intro-flip");
   const introLogo = document.getElementById("intro-logo");
   let introEnded = false;
 
@@ -143,25 +116,10 @@
   }
 
   function playIntro() {
-    const letters = splitLetters(introFlip);
-    gsap.set(introLines, { opacity: 0, y: 40, scale: 0.96 });
-
-    const tl = gsap.timeline({ onComplete: () => endIntro() });
-
-    tl.to(introLines[0], { opacity: 1, y: 0, scale: 1, duration: 0.2, ease: "power3.out" }, 0)
-      .to(introLines[1], { opacity: 1, y: 0, scale: 1, duration: 0.2, ease: "power3.out" }, 0.2)
-      .to(introLines[2], { opacity: 1, y: 0, scale: 1, duration: 0.25, ease: "power3.out" }, 0.4)
-      .to(introLines[3], { opacity: 1, y: 0, scale: 1, duration: 0.25, ease: "power3.out" }, 0.7)
-      .add(flipSequence(introFlip, letters), 1.0)
-      .to(introLines, { opacity: 0, y: -30, scale: 0.95, duration: 0.6, ease: "power2.in", stagger: 0.04 }, "+=0.15")
-      // assinatura final: logo da Kriya
-      .fromTo(introLogo, { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.5, ease: "power3.out" }, "-=0.1")
+    // só a logo da Kriya: aparece, segura e some
+    gsap.timeline({ onComplete: () => endIntro() })
+      .fromTo(introLogo, { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.5, ease: "power3.out" }, 0.2)
       .to(introLogo, { opacity: 0, scale: 1.05, duration: 0.4, ease: "power2.in" }, "+=0.5");
-
-    document.getElementById("intro-skip").addEventListener("click", () => {
-      tl.kill();
-      endIntro();
-    }, { once: true });
   }
 
   // A intro roda em toda visita. Para rodar só 1x por sessão, troque para true.
@@ -178,7 +136,7 @@
     gsap.from(".hero .reveal-up", { y: 60, opacity: 0, duration: 1, ease: "power4.out", stagger: 0.12, delay: 0.15 });
     gsap.from("#scroll-hint", { opacity: 0, duration: 0.6, delay: 0.9 });
     // clearProps: um transform sobrando no .nav prenderia o menu mobile dentro da barra
-    gsap.from(".nav", { y: -30, opacity: 0, duration: 0.8, ease: "power3.out", clearProps: "transform,opacity" });
+    gsap.from(".nav", { opacity: 0, duration: 0.8, ease: "power2.out", clearProps: "opacity" });
     startWordFlips();
   }
 
@@ -191,19 +149,18 @@
     scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true },
   });
 
-  // nav ganha fundo depois do hero
+  // nav ganha fundo com blur depois do topo
   const nav = document.getElementById("nav");
-  ScrollTrigger.create({
-    start: () => window.innerHeight * 0.6,
-    onToggle: (self) => nav.classList.toggle("is-scrolled", self.isActive),
-  });
+  const onScroll = () => nav.classList.toggle("is-scrolled", window.scrollY > 40);
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
 
   /* ---------- 3. SCROLL ---------- */
 
   gsap.utils.toArray(".reveal-up").forEach((el) => {
     if (el.closest(".hero")) return;
     gsap.from(el, {
-      y: 50, opacity: 0, duration: 0.9, ease: "power3.out",
+      y: 28, opacity: 0, duration: 1.1, ease: "expo.out",
       scrollTrigger: { trigger: el, start: "top 88%" },
     });
   });
@@ -211,8 +168,8 @@
   // imagens grandes: abrem com cortina + parallax interno
   gsap.utils.toArray(".reveal-img").forEach((fig) => {
     const img = fig.querySelector("img");
-    gsap.fromTo(fig, { clipPath: "inset(18% 8% 18% 8% round 18px)" }, {
-      clipPath: "inset(0% 0% 0% 0% round 18px)", duration: 1.3, ease: "power3.inOut",
+    gsap.fromTo(fig, { clipPath: "inset(10% 5% 10% 5% round 16px)" }, {
+      clipPath: "inset(0% 0% 0% 0% round 16px)", duration: 1.4, ease: "expo.out",
       scrollTrigger: { trigger: fig, start: "top 85%" },
     });
     gsap.fromTo(img, { yPercent: -8 }, {
@@ -241,18 +198,6 @@
     });
   });
 
-  // faixa vermelha acelera com a velocidade do scroll
-  const band = document.querySelector(".band__track");
-  ScrollTrigger.create({
-    onUpdate: (self) => {
-      const v = gsap.utils.clamp(-4, 4, self.getVelocity() / 400);
-      band.getAnimations().forEach((a) => (a.playbackRate = 1 + Math.abs(v)));
-    },
-  });
-  ScrollTrigger.addEventListener("scrollEnd", () =>
-    band.getAnimations().forEach((a) => (a.playbackRate = 1))
-  );
-
   /* ---------- 4. GALERIA ---------- */
 
   const gallery = document.getElementById("gallery");
@@ -262,7 +207,7 @@
     fig.dataset.cat = cat;
     fig.dataset.label = CATEGORIES[cat];
     fig.dataset.index = i;
-    fig.innerHTML = `<img src="assets/img/portfolio/${file}" alt="ENA 2026 — ${CATEGORIES[cat]}" loading="lazy" width="${w}" height="${h}" />`;
+    fig.innerHTML = `<img src="assets/img/portfolio/${file}" alt="ENA 2026 — ${CATEGORIES[cat]}" loading="lazy" decoding="async" width="${w}" height="${h}" />`;
     gallery.appendChild(fig);
   });
   const items = [...gallery.children];
@@ -271,7 +216,7 @@
   ScrollTrigger.batch(items, {
     start: "top 92%",
     onEnter: (batch) =>
-      gsap.fromTo(batch, { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, ease: "power3.out", stagger: 0.08 }),
+      gsap.fromTo(batch, { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 1, ease: "expo.out", stagger: 0.06 }),
   });
 
   // filtros
@@ -342,26 +287,6 @@
     touchX = null;
   });
 
-  /* ---------- 5. FLIP PERIÓDICO ---------- */
-
-  const track = document.getElementById("footer-track");
-  for (let i = 0; i < 4; i++) {
-    const item = document.createElement("span");
-    item.className = "footer__item";
-    item.setAttribute("aria-hidden", "true");
-    item.innerHTML = `${FOOTER_PHRASE[0]} <em class="flip-word" data-flip>${FOOTER_PHRASE[1]}</em> <span class="sep">✦</span>`;
-    track.appendChild(item);
-  }
-
-  function startWordFlips() {
-    if (reduceMotion) return;
-    document.querySelectorAll("[data-flip]").forEach((el, i) => {
-      const letters = splitLetters(el);
-      gsap.timeline({ repeat: -1, repeatDelay: 3.5, delay: 1.5 + (i % 2) * 0.4 })
-        .add(flipSequence(el, letters, { flipStagger: 0.06, hold: 0.5 }));
-    });
-  }
-
   /* ---------- menu mobile ---------- */
   const toggle = document.getElementById("nav-toggle");
   const links = document.getElementById("nav-links");
@@ -391,7 +316,7 @@
   });
 
   /* ---------- start ---------- */
-  // a intro roda mesmo com "reduzir movimento" ativo (só sem o pisca-pisca)
+  // a intro roda mesmo com "reduzir movimento" ativo
   if (introSeen) {
     endIntro(true);
   } else {

@@ -8,27 +8,18 @@
   <meta property="og:title" content="Kriya Studio — Foto e vídeo para eventos" />
   <meta property="og:description" content="A gente registra o que faz o seu evento ser lembrado." />
   <meta property="og:image" content="assets/img/hero.jpg" />
-  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" as="image" href="assets/img/hero.webp" imagesrcset="assets/img/hero-mobile.webp 1000w, assets/img/hero.webp 2075w" imagesizes="100vw" fetchpriority="high" />
+  <link rel="icon" href="assets/img/favicon.svg?v=2" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css?v=5" />
+  <link rel="stylesheet" href="assets/css/style.css?v=25" />
 </head>
 <body class="is-intro">
 
-  <!-- ═════════ INTRO (tipografia cinética) ═════════ -->
+  <!-- ═════════ INTRO (logo) ═════════ -->
   <div class="intro" id="intro">
-    <h1 class="intro__text">
-      <span class="intro__line intro__line--1">A GENTE</span>
-      <span class="intro__line intro__line--2">REGISTRA O</span>
-      <span class="intro__line intro__line--3">EVENTO</span>
-      <span class="intro__line intro__line--4">
-        <span class="intro__rot">PRA SER</span>
-        <span class="intro__flip" id="intro-flip">LEMBRADO</span>
-      </span>
-    </h1>
     <img class="intro__logo" id="intro-logo" src="assets/img/logo-kriya.svg" alt="" />
-    <button class="intro__skip" id="intro-skip" type="button">Pular intro</button>
   </div>
 
   <!-- ═════════ NAV ═════════ -->
@@ -41,7 +32,7 @@
       <a href="#servicos">Serviços</a>
       <a href="#portfolio">Portfólio</a>
       <a href="#contato">Contato</a>
-      <a class="menu-contact" href="https://wa.me/5531986186650" target="_blank" rel="noopener">WhatsApp · (31) 98618-6650</a>
+      <a class="menu-contact" href="https://wa.me/553171680196" target="_blank" rel="noopener">WhatsApp · (31) 7168-0196</a>
     </nav>
     <button class="nav__toggle" id="nav-toggle" type="button" aria-label="Abrir menu" aria-expanded="false">
       <span></span><span></span>
@@ -49,13 +40,13 @@
   </header>
 
   <main id="top">
-    <!-- ═════════ HERO ═════════ -->
-    <section class="hero" id="hero">
+    <!-- ═════════ HERO (escuro) ═════════ -->
+    <section class="hero theme-dark" id="hero">
       <div class="hero__bg" aria-hidden="true">
-        <img src="assets/img/hero.jpg" alt="" />
+        <img src="assets/img/hero.webp" srcset="assets/img/hero-mobile.webp 1000w, assets/img/hero.webp 2075w" sizes="100vw" alt="" fetchpriority="high" decoding="async" width="2075" height="1467" />
         <!--
           Para usar vídeo no lugar da foto, troque o <img> acima por:
-          <video autoplay muted loop playsinline poster="assets/img/hero.jpg">
+          <video autoplay muted loop playsinline poster="assets/img/hero.webp">
             <source src="assets/video/hero.mp4" type="video/mp4" />
           </video>
         -->
@@ -63,10 +54,10 @@
 
       <div class="hero__content">
         <p class="hero__kicker reveal-up"><span class="dot"></span>Produtora audiovisual · Belo Horizonte</p>
-        <h2 class="hero__title">
+        <h1 class="hero__title">
           <span class="hero__row reveal-up">Seu evento,</span>
           <span class="hero__row reveal-up">do jeito que foi <em class="flip-word" data-flip>vivido</em></span>
-        </h2>
+        </h1>
         <div class="hero__actions reveal-up">
           <a href="#portfolio" class="btn">Ver portfólio <span aria-hidden="true">→</span></a>
           <a href="#contato" class="btn btn--ghost">Pedir orçamento</a>
@@ -76,16 +67,8 @@
       <a href="#sobre" class="hero__scroll" id="scroll-hint" aria-label="Rolar para baixo">↓</a>
     </section>
 
-    <!-- ═════════ FAIXA (marquee) ═════════ -->
-    <div class="band" aria-hidden="true">
-      <div class="band__track">
-        <span>FOTO &amp; VÍDEO PARA EVENTOS ✦ CONGRESSOS ✦ FEIRAS ✦ CORPORATIVOS ✦ </span>
-        <span>FOTO &amp; VÍDEO PARA EVENTOS ✦ CONGRESSOS ✦ FEIRAS ✦ CORPORATIVOS ✦ </span>
-      </div>
-    </div>
-
-    <!-- ═════════ SOBRE ═════════ -->
-    <section class="section about" id="sobre">
+    <!-- ═════════ SOBRE (grafite) ═════════ -->
+    <section class="section about theme-alt" id="sobre">
       <div class="about__text">
         <p class="label reveal-up">Sobre a Kriya</p>
         <h2 class="about__title reveal-up">A gente registra o que faz o seu evento ser lembrado.</h2>
@@ -97,24 +80,27 @@
         </p>
       </div>
       <figure class="about__media reveal-img">
-        <img src="assets/img/sobre.jpg" alt="Câmera registrando palestra em evento" loading="lazy" width="1037" height="1466" />
+        <img src="assets/img/sobre.webp" alt="Câmera registrando palestra em evento" loading="lazy" decoding="async" width="1037" height="1466" />
       </figure>
     </section>
 
-    <!-- ═════════ SERVIÇOS ═════════ -->
-    <section class="section services" id="servicos">
-      <p class="label reveal-up">O que entregamos</p>
+    <!-- ═════════ SERVIÇOS (escuro) ═════════ -->
+    <section class="section services theme-dark" id="servicos">
+      <div class="services__head">
+        <p class="label reveal-up">O que entregamos</p>
+        <h2 class="section__title reveal-up">Cobertura completa, do palco aos bastidores.</h2>
+      </div>
       <ul class="services__list">
-        <li class="service reveal-up"><span class="service__n">01</span><span class="service__t">Fotografia de eventos<small>palestras, painéis, networking e homenagens</small></span><span class="service__a">→</span></li>
-        <li class="service reveal-up"><span class="service__n">02</span><span class="service__t">Aftermovie &amp; institucional<small>o resumo do evento em poucos minutos</small></span><span class="service__a">→</span></li>
-        <li class="service reveal-up"><span class="service__n">03</span><span class="service__t">Vídeos para patrocinadores<small>presença das marcas e ativações</small></span><span class="service__a">→</span></li>
-        <li class="service reveal-up"><span class="service__n">04</span><span class="service__t">Depoimentos &amp; entrevistas<small>participantes, palestrantes e organização</small></span><span class="service__a">→</span></li>
-        <li class="service reveal-up"><span class="service__n">05</span><span class="service__t">Retratos<small>fotos individuais e de equipe no local</small></span><span class="service__a">→</span></li>
+        <li class="service reveal-up"><a class="service__link" href="https://wa.me/553171680196?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Kriya%20e%20quero%20um%20or%C3%A7amento%20de%20fotografia%20de%20eventos." target="_blank" rel="noopener"><span class="service__n">01</span><span class="service__t">Fotografia de eventos<small>palestras, painéis, networking e homenagens</small></span><span class="service__a" aria-hidden="true">→</span></a></li>
+        <li class="service reveal-up"><a class="service__link" href="https://wa.me/553171680196?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Kriya%20e%20quero%20um%20or%C3%A7amento%20de%20aftermovie%20e%20v%C3%ADdeo%20institucional." target="_blank" rel="noopener"><span class="service__n">02</span><span class="service__t">Aftermovie &amp; institucional<small>o resumo do evento em poucos minutos</small></span><span class="service__a" aria-hidden="true">→</span></a></li>
+        <li class="service reveal-up"><a class="service__link" href="https://wa.me/553171680196?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Kriya%20e%20quero%20um%20or%C3%A7amento%20de%20v%C3%ADdeos%20para%20patrocinadores." target="_blank" rel="noopener"><span class="service__n">03</span><span class="service__t">Vídeos para patrocinadores<small>presença das marcas e ativações</small></span><span class="service__a" aria-hidden="true">→</span></a></li>
+        <li class="service reveal-up"><a class="service__link" href="https://wa.me/553171680196?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Kriya%20e%20quero%20um%20or%C3%A7amento%20de%20depoimentos%20e%20entrevistas." target="_blank" rel="noopener"><span class="service__n">04</span><span class="service__t">Depoimentos &amp; entrevistas<small>participantes, palestrantes e organização</small></span><span class="service__a" aria-hidden="true">→</span></a></li>
+        <li class="service reveal-up"><a class="service__link" href="https://wa.me/553171680196?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Kriya%20e%20quero%20um%20or%C3%A7amento%20de%20retratos." target="_blank" rel="noopener"><span class="service__n">05</span><span class="service__t">Retratos<small>fotos individuais e de equipe no local</small></span><span class="service__a" aria-hidden="true">→</span></a></li>
       </ul>
     </section>
 
-    <!-- ═════════ PORTFÓLIO — CASE ENA 2026 ═════════ -->
-    <section class="section portfolio" id="portfolio">
+    <!-- ═════════ PORTFÓLIO — CASE ENA 2026 (grafite) ═════════ -->
+    <section class="section portfolio theme-alt" id="portfolio">
       <div class="portfolio__head">
         <p class="label reveal-up">Portfólio</p>
         <a class="btn btn--ghost btn--sm reveal-up" href="assets/docs/Kriya_Portfolio_2026.pdf" target="_blank" rel="noopener">Baixar portfólio (PDF) <span aria-hidden="true">↓</span></a>
@@ -122,7 +108,7 @@
 
       <article class="case">
         <figure class="case__cover reveal-img">
-          <img src="assets/img/case-ena-capa.jpg" alt="Estande do Espaço Conexão no ENA 2026, Expominas" loading="lazy" width="2400" height="1018" />
+          <img src="assets/img/case-ena-capa.webp" alt="Estande do Espaço Conexão no ENA 2026, Expominas" loading="lazy" decoding="async" width="2000" height="848" />
         </figure>
         <div class="case__info">
           <div>
@@ -154,25 +140,21 @@
       <div class="gallery" id="gallery"><!-- preenchido pelo main.js --></div>
     </section>
 
-    <!-- ═════════ CTA ═════════ -->
-    <section class="section cta" id="contato">
+    <!-- ═════════ CTA (escuro) ═════════ -->
+    <section class="section cta theme-dark" id="contato">
+      <p class="label reveal-up">Contato</p>
       <h2 class="cta__title split-words">Vamos registrar o seu próximo evento?</h2>
       <p class="cta__sub reveal-up">Orçamento sob medida para congressos, feiras e eventos corporativos.</p>
-      <a class="btn btn--big reveal-up" href="https://wa.me/5531986186650?text=Ol%C3%A1%2C%20Ed!%20Vi%20o%20site%20da%20Kriya%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">Falar com o Ed no WhatsApp <span aria-hidden="true">→</span></a>
-      <p class="cta__contact reveal-up">Ed Faria · <a href="tel:+5531986186650">(31) 98618-6650</a></p>
+      <a class="btn btn--big reveal-up" href="https://wa.me/553171680196?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Kriya%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">Falar com nossa equipe no WhatsApp <span aria-hidden="true">→</span></a>
+      <p class="cta__contact reveal-up">Kriya Studio · <a href="tel:+553171680196">(31) 7168-0196</a></p>
     </section>
   </main>
 
-  <!-- ═════════ FOOTER (marquee com flip) ═════════ -->
-  <footer class="footer">
-    <div class="footer__marquee" aria-label="A gente registra o que faz o seu evento ser lembrado">
-      <div class="footer__track" id="footer-track"><!-- preenchido pelo main.js --></div>
-    </div>
-    <div class="footer__bottom">
-      <img class="footer__logo" src="assets/img/logo-kriya.svg" alt="Kriya Studio" />
-      <span>Foto &amp; Vídeo · Belo Horizonte</span>
-      <span>© 2026 Kriya Studio</span>
-    </div>
+  <!-- ═════════ FOOTER (escuro) ═════════ -->
+  <footer class="footer theme-dark">
+    <img class="footer__logo" src="assets/img/logo-kriya.svg" alt="Kriya Studio" />
+    <span>Foto &amp; Vídeo · Belo Horizonte</span>
+    <span>© 2026 Kriya Studio</span>
   </footer>
 
   <!-- ═════════ LIGHTBOX ═════════ -->
@@ -184,8 +166,20 @@
     <p class="lightbox__cap" id="lb-cap"></p>
   </div>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script src="assets/js/main.js?v=5"></script>
+  <!-- trava de segurança: se as animações não carregarem por qualquer motivo,
+       a intro some sozinha e a página continua utilizável -->
+  <script>
+    setTimeout(function () {
+      var intro = document.getElementById("intro");
+      if (intro) intro.remove();
+      document.body.classList.remove("is-intro");
+    }, 5000);
+  </script>
+  <noscript><style>.intro { display: none; } body.is-intro { overflow: auto; }</style></noscript>
+
+  <!-- GSAP hospedado junto com o site (não depende de CDN externo) -->
+  <script defer src="assets/js/vendor/gsap.min.js"></script>
+  <script defer src="assets/js/vendor/ScrollTrigger.min.js"></script>
+  <script defer src="assets/js/main.js?v=24"></script>
 </body>
 </html>
